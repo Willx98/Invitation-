@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baptême de Noah &amp; Noces d'Argent de Joelle et Stephano</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --white: #ffffff;
+            --bg-clean: #fcfcfd;
+            --bg-tint: #f5f7fa;
+            --border-soft: #e2e8f0;
+            --accent-silver: #7c8d9e;
+            --slate-main: #2b3a4a;
+            --ink-dark: #18222d;
+            --text-muted: #5c6b7a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-tint);
+            color: var(--ink-dark);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            background: var(--white);
+            min-height: 100vh;
+            box-shadow: 0 12px 40px rgba(24, 34, 45, 0.08);
+            position: relative;
+        }
+
+        /* Rebord du haut animé blanc et argent */
+        .top-bar {
+            height: 7px;
+            background: linear-gradient(
+                90deg,
+                #d8e0e8,
+                #ffffff,
+                #9fb0c2,
+                #ffffff,
+                #d8e0e8
+            );
+            background-size: 300% 100%;
+            animation: silverFlow 5s linear infinite;
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        @keyframes silverFlow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 300% 50%; }
+        }
+
+        /* Hero Topper Section */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 14px 18px 28px;
+            background: var(--white);
+            border-bottom: 1px solid var(--border-soft);
+            overflow: hidden;
+        }
+
+        /* Illustration tout en haut, sans marge haute superflue */
+        .topper-img {
+            display: block;
+            width: 100%;
+            max-width: 340px;
+            height: auto;
+            margin: -18px auto -24px;
+            border: none;
+            box-shadow: none;
+            background: transparent;
+        }
+
+        .topper-img[alt] {
+            font-size: 0.75rem;
+            color: var(--accent-silver);
+            text-align: center;
+        }
+
+        .event-titles-group {
+            margin-top: 4px;
+            margin-bottom: 14px;
+        }
+
+        .top-event-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--ink-dark);
+            line-height: 1.12;
+        }
+
+        .bottom-event-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.78rem;
+            font-weight: 600;
+            color: var(--slate-main);
+            line-height: 1.2;
+            margin-top: 4px;
+        }
+
+        .hero-date {
+            display: inline-block;
+            padding: 7px 16px;
+            border-top: 1.5px solid var(--border-soft);
+            border-bottom: 1.5px solid var(--border-soft);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1.4px;
+            color: var(--slate-main);
+            text-transform: uppercase;
+            white-space: nowrap;
+            margin-bottom: 20px;
+        }
+
+        /* Compte à rebours cliquable vers l'agenda */
+        .countdown-box {
+            display: block;
+            width: 100%;
+            text-decoration: none;
+            color: inherit;
+            background: var(--bg-clean);
+            border: 1.5px solid var(--border-soft);
+            border-radius: 16px;
+            padding: 16px 10px 14px;
+            box-shadow: 0 6px 20px rgba(24, 34, 45, 0.05);
+            transition: transform 0.15s ease, border-color 0.2s ease;
+        }
+
+        .countdown-box:active {
+            transform: scale(0.985);
+            border-color: var(--slate-main);
+        }
+
+        .countdown-label {
+            font-size: 0.67rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--accent-silver);
+            white-space: nowrap;
+            margin-bottom: 10px;
+        }
+
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .cd-item {
+            background: var(--white);
+            border: 1px solid var(--border-soft);
+            border-radius: 12px;
+            padding: 10px 4px;
+        }
+
+        .cd-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.95rem;
+            font-weight: 700;
+            color: var(--ink-dark);
+            line-height: 1;
+        }
+
+        .cd-unit {
+            font-size: 0.64rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .calendar-hint {
+            margin-top: 10px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--slate-main);
+            letter-spacing: 0.4px;
+        }
+
+        section {
+            padding: 30px 26px;
+            text-align: center;
+        }
+
+        .intro-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.38rem;
+            font-weight: 600;
+            color: var(--ink-dark);
+            line-height: 1.5;
+            margin-bottom: 22px;
+        }
+
+        /* Verset Biblique */
+        .verse-box {
+            padding: 18px 20px;
+            background: var(--bg-clean);
+            border-left: 4px solid var(--slate-main);
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        .verse-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--ink-dark);
+            line-height: 1.5;
+        }
+
+        .verse-ref {
+            margin-top: 8px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--slate-main);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .events-section {
+            background-color: var(--bg-clean);
+            border-top: 1px solid var(--border-soft);
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: var(--ink-dark);
+            margin-bottom: 18px;
+        }
+
+        .event-card {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 22px 20px;
+            margin-bottom: 16px;
+            border: 1.5px solid var(--border-soft);
+            box-shadow: 0 6px 18px rgba(24, 34, 45, 0.04);
+        }
+
+        .event-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .event-badge {
+            display: inline-block;
+            background: var(--bg-tint);
+            border: 1px solid var(--border-soft);
+            color: var(--ink-dark);
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 5px 14px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+        }
+
+        .schedule-list {
+            margin-bottom: 14px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        .schedule-row {
+            margin-bottom: 10px;
+        }
+
+        .schedule-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .schedule-label {
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-silver);
+        }
+
+        .event-time {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--ink-dark);
+        }
+
+        .event-place {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.42rem;
+            font-weight: 700;
+            color: var(--slate-main);
+        }
+
+        .event-address {
+            font-size: 0.84rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .btn-map {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 9px 20px;
+            background: var(--white);
+            border: 1.5px solid var(--slate-main);
+            border-radius: 22px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--ink-dark);
+            text-decoration: none;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .btn-map:active {
+            background: var(--ink-dark);
+            color: var(--white);
+        }
+
+        .dress-code {
+            background: var(--white);
+            color: var(--ink-dark);
+            border: 1.5px solid var(--border-soft);
+            border-radius: 14px;
+            padding: 22px 20px;
+            box-shadow: 0 6px 18px rgba(24, 34, 45, 0.04);
+        }
+
+        .dress-code h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--ink-dark);
+            margin-bottom: 6px;
+        }
+
+        .dress-code p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+
+        .color-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 14px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            background: var(--bg-clean);
+            border: 1px solid var(--border-soft);
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--slate-main);
+        }
+
+        .dot-white {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--white);
+            border: 1.5px solid #94a3b8;
+        }
+
+        footer {
+            padding: 24px 24px 34px;
+            text-align: center;
+            background: var(--bg-clean);
+            border-top: 1px solid var(--border-soft);
+        }
+
+        .closing-line {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.38rem;
+            font-weight: 700;
+            color: var(--slate-main);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="top-bar"></div>
+
+    <!-- HERO TOPPER SECTION -->
+    <header class="hero">
+        <img src="topper.jpg" alt="Illustration Baptême et Noces d'Argent (topper.jpg)" class="topper-img">
+
+        <div class="event-titles-group">
+            <h1 class="top-event-title">Baptême de Noah</h1>
+            <p class="bottom-event-title">&amp; Noces d'Argent de Joelle et Stephano</p>
+        </div>
+
+        <div class="hero-date">Dimanche • 20 Décembre 2026</div>
+
+        <!-- COMPTE À REBOURS CLIQUABLE -> AGENDA -->
+        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Bapt%C3%AAme+de+Noah+%26+Noces+d%27Argent+de+Joelle+et+Stephano&dates=20261220T060000Z/20261220T150000Z&details=10h00+%3A+Noces+d%27Argent+%C3%A0+l%27%C3%89glise+Sainte-H%C3%A9l%C3%A8ne%2C+Curepipe%0A11h00+-+12h00+%3A+Bapt%C3%AAme+de+Noah+%C3%A0+l%27%C3%89glise+Sainte-H%C3%A9l%C3%A8ne%2C+Curepipe%0A%C3%80+partir+de+12h30+%3A+R%C3%A9ception+au+Nativ+Lodge+%26+Spa%2C+Mah%C3%A9bourg&location=%C3%89glise+Sainte-H%C3%A9l%C3%A8ne%2C+Curepipe+%2F+Nativ+Lodge+%26+Spa%2C+Mah%C3%A9bourg%2C+Maurice" class="countdown-box" id="countdownBox" target="_blank" rel="noopener" aria-label="Ajouter l'événement à l'agenda">
+            <div class="countdown-label">Compte à rebours avant le Jour J</div>
+            <div class="countdown-grid">
+                <div class="cd-item">
+                    <div class="cd-num" id="cdDays">00</div>
+                    <div class="cd-unit">Jours</div>
+                </div>
+                <div class="cd-item">
+                    <div class="cd-num" id="cdHours">00</div>
+                    <div class="cd-unit">Heures</div>
+                </div>
+                <div class="cd-item">
+                    <div class="cd-num" id="cdMins">00</div>
+                    <div class="cd-unit">Min</div>
+                </div>
+                <div class="cd-item">
+                    <div class="cd-num" id="cdSecs">00</div>
+                    <div class="cd-unit">Sec</div>
+                </div>
+            </div>
+            <div class="calendar-hint">Appuyer pour ouvrir l’agenda</div>
+        </a>
+    </header>
+
+    <!-- INTRO & BIBLE VERSE -->
+    <section>
+        <p class="intro-text">
+            On vous attend nombreux pour entourer le petit Noah de tout notre amour pour son baptême et trinquer ensemble aux 25 ans de mariage de Joelle et Stephano !
+        </p>
+
+        <div class="verse-box">
+            <p class="verse-text">
+                « Dès que Jésus eut été baptisé, il sortit de l’eau. Et voici, les cieux s’ouvrirent, et il vit l’Esprit de Dieu descendre comme une colombe et venir sur lui. »
+            </p>
+            <p class="verse-ref">Matthieu 3:16</p>
+        </div>
+    </section>
+
+    <!-- PROGRAMME -->
+    <section class="events-section">
+        <h2 class="section-title">Programme</h2>
+
+        <!-- 1. Cérémonie combinée (Noces d'Argent + Baptême) -->
+        <div class="event-card">
+            <span class="event-badge">Cérémonie Religieuse</span>
+
+            <div class="schedule-list">
+                <div class="schedule-row">
+                    <div class="schedule-label">Noces d'Argent</div>
+                    <div class="event-time">10h00</div>
+                </div>
+                <div class="schedule-row">
+                    <div class="schedule-label">Baptême de Noah</div>
+                    <div class="event-time">11h00 – 12h00</div>
+                </div>
+            </div>
+
+            <div class="event-place">Église Sainte-Hélène</div>
+            <div class="event-address">Curepipe, Maurice</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=St+Helene+Catholic+Church+Curepipe+Mauritius" class="btn-map" target="_blank">
+                Voir sur Google Maps
+            </a>
+        </div>
+
+        <!-- 2. Réception -->
+        <div class="event-card">
+            <span class="event-badge">La Fête &amp; Réception</span>
+            <div class="event-time" style="margin-bottom: 8px;">À partir de 12h30</div>
+            <div class="event-place">Nativ Lodge &amp; Spa</div>
+            <div class="event-address">Mahébourg, Maurice</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Nativ+Lodge+%26+Spa+Mahebourg+Mauritius" class="btn-map" target="_blank">
+                Voir sur Google Maps
+            </a>
+        </div>
+    </section>
+
+    <!-- TENUE -->
+    <section>
+        <div class="dress-code">
+            <h3>Tenue</h3>
+            <p>Venez en blanc assorti avec la couleur de votre choix, selon vos envies.</p>
+            <div class="color-pill">
+                <span class="dot-white"></span>
+                <span>Blanc + couleur libre</span>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p class="closing-line">Hâte de partager ce beau moment avec vous !</p>
+    </footer>
+</div>
+
+<script>
+    const EVENT_TARGET = new Date('2026-12-20T10:00:00+04:00').getTime();
+
+    const elDays = document.getElementById('cdDays');
+    const elHours = document.getElementById('cdHours');
+    const elMins = document.getElementById('cdMins');
+    const elSecs = document.getElementById('cdSecs');
+    const elBox = document.getElementById('countdownBox');
+
+    function pad(n) {
+        return String(n).padStart(2, '0');
+    }
+
+    function updateCountdown() {
+        const diff = EVENT_TARGET - Date.now();
+        if (diff <= 0) {
+            elBox.innerHTML = '<div class="countdown-label" style="margin:0;font-size:0.85rem;color:var(--ink-dark);">C’est le Jour J !</div>';
+            return;
+        }
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        elDays.textContent = pad(days);
+        elHours.textContent = pad(hours);
+        elMins.textContent = pad(mins);
+        elSecs.textContent = pad(secs);
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
